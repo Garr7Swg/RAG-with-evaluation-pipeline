@@ -1,17 +1,102 @@
-15:36:11 INFO    ragkit.cli.eval :: running 20 questions (mode=extractive, judge=heuristic)
-15:36:17 INFO    ragkit.embeddings :: loading embedding model BAAI/bge-small-en-v1.5 (first run downloads ~130 MB)
-Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4489.34it/s]
+15:39:44 INFO    ragkit.cli.eval :: running 20 questions (mode=extractive, judge=heuristic)
+15:39:48 INFO    ragkit.embeddings :: loading embedding model BAAI/bge-small-en-v1.5 (first run downloads ~130 MB)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 9458.62it/s]
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
 /home/runner/work/RAG-with-evaluation-pipeline/RAG-with-evaluation-pipeline/src/ragkit/embeddings.py:66: FutureWarning: The `get_sentence_embedding_dimension` method has been renamed to `get_embedding_dimension`.
   self._dim = int(self._model.get_sentence_embedding_dimension() or 0)
-15:36:17 INFO    ragkit.embeddings :: embedding model ready (dim=384)
-15:36:18 INFO    ragkit.vectorstore :: Chroma collection 'enterprise_docs' ready (40 vectors)
-15:36:18 INFO    ragkit.rerank :: loading reranker cross-encoder/ms-marco-MiniLM-L-6-v2
-Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]Loading weights: 100%|██████████| 105/105 [00:00<00:00, 4163.26it/s]
-15:36:19 INFO    ragkit.eval.runner :: [1/20] q01 took 8634 ms (answered)
-15:36:20 INFO    ragkit.eval.runner :: [2/20] q02 took 968 ms (answered)
-15:36:21 INFO    ragkit.eval.runner :: [3/20] q03 took 1117 ms (answered)
-15:36:23 INFO    ragkit.eval.runner :: [4/20] q04 took 1227 ms (answered)
-15:36:24 INFO    ragkit.eval.runner :: [5/20] q05 took 1141 ms (answered)
-15:36:25 INFO    ragkit.eval.runner :: [6/20] q06 took 1143 ms (answered)
-15:36:26 INFO    ragkit.eval.runner :: [7/20] q07 took 1175 ms (answered)
+15:39:48 INFO    ragkit.embeddings :: embedding model ready (dim=384)
+15:39:49 INFO    ragkit.vectorstore :: Chroma collection 'enterprise_docs' ready (40 vectors)
+15:39:49 INFO    ragkit.rerank :: loading reranker cross-encoder/ms-marco-MiniLM-L-6-v2
+Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]Loading weights: 100%|██████████| 105/105 [00:00<00:00, 9637.01it/s]
+15:39:50 INFO    ragkit.eval.runner :: [1/20] q01 took 6235 ms (answered)
+15:39:51 INFO    ragkit.eval.runner :: [2/20] q02 took 858 ms (answered)
+15:39:52 INFO    ragkit.eval.runner :: [3/20] q03 took 982 ms (answered)
+15:39:53 INFO    ragkit.eval.runner :: [4/20] q04 took 1022 ms (answered)
+15:39:54 INFO    ragkit.eval.runner :: [5/20] q05 took 997 ms (answered)
+15:39:55 INFO    ragkit.eval.runner :: [6/20] q06 took 1007 ms (answered)
+15:39:56 INFO    ragkit.eval.runner :: [7/20] q07 took 1011 ms (answered)
+15:39:57 INFO    ragkit.eval.runner :: [8/20] q08 took 917 ms (answered)
+15:39:58 INFO    ragkit.eval.runner :: [9/20] q09 took 1003 ms (answered)
+15:39:58 INFO    ragkit.eval.runner :: [10/20] q10 took 584 ms (answered)
+15:39:59 INFO    ragkit.eval.runner :: [11/20] q11 took 848 ms (answered)
+15:40:00 INFO    ragkit.eval.runner :: [12/20] q12 took 625 ms (answered)
+15:40:00 INFO    ragkit.eval.runner :: [13/20] q13 took 589 ms (answered)
+15:40:01 INFO    ragkit.eval.runner :: [14/20] q14 took 815 ms (answered)
+15:40:02 INFO    ragkit.eval.runner :: [15/20] q15 took 869 ms (answered)
+15:40:03 INFO    ragkit.eval.runner :: [16/20] q16 took 806 ms (answered)
+15:40:04 INFO    ragkit.eval.runner :: [17/20] q17 took 933 ms (answered)
+15:40:05 INFO    ragkit.eval.runner :: [18/20] q18 took 986 ms (answered)
+15:40:05 INFO    ragkit.eval.runner :: [19/20] q19 took 657 ms (abstained)
+15:40:06 INFO    ragkit.eval.runner :: [20/20] q20 took 801 ms (abstained)
+15:40:06 WARNING ragkit.eval.report :: baseline was produced by 'ragas', not 'heuristic'; ignoring it
+# RAG Evaluation Report
+
+**Generated:** 2026-12-02T15:40:06+00:00
+**Commit:** `3dbe57b3def2`
+**Judge:** `heuristic` (answer mode: `extractive`)
+**Gate:** ✅ PASS
+
+## Metrics
+
+| Metric | Score |
+| --- | --- |
+| `faithfulness` | 1.000 |
+| `answer_relevancy` | 0.695 |
+| `context_recall` | 0.943 |
+| `numeric_fidelity` | 1.000 |
+| `hit_rate` | 1.000 |
+| `mrr` | 1.000 |
+| `context_precision` | 0.438 |
+| `abstention_accuracy` | 0.900 |
+| `answer_rate` | 0.800 |
+| `mean_latency_ms` | 1127.300 |
+
+## Gate
+
+✅ PASS
+
+- none
+
+## Configuration
+
+| Setting | Value |
+| --- | --- |
+| LLM | `ollama` / `qwen2.5:3b-instruct` |
+| Embeddings | `BAAI/bge-small-en-v1.5` |
+| Re-ranker | `cross-encoder/ms-marco-MiniLM-L-6-v2` |
+| Chunk size | 1400 chars (semantic p88) |
+| Final top-k | 5 |
+| Python | 3.12.16 |
+
+## Notes
+
+- Answer mode is `extractive`: a deterministic no-LLM baseline is used so the gate can run on a CI runner without a model server. Faithfulness here reflects extractive grounding, not generative quality.
+
+## Per-question results
+
+| # | Behaviour | Latency (ms) | Answer (truncated) |
+| --- | --- | --- | --- |
+| `q01` | answered | 6235 | Consolidated revenue for fiscal year 2024 was $4,812 million, an increase of 7.4% from $4,480 million in fiscal year 2023. [2] |
+| `q02` | answered | 858 | Adjusted EBITDA margin 17.5% 17.2% +30 bps [4] |
+| `q03` | answered | 982 | Net income was $388 million and diluted earnings per share were $2.41. [1] |
+| `q04` | answered | 1022 | 1. Consolidated Net Leverage Ratio: 1.61 to 1.00 (covenant maximum 3.50 to 1.00) - COMPLIANT. 2. Consolidated Interest Coverage Ratio: 6.8 to 1.00 (covenant min |
+| `q05` | answered | 997 | 1. Consolidated Net Leverage Ratio: 1.61 to 1.00 (covenant maximum 3.50 to 1.00) - COMPLIANT. 2. Consolidated Interest Coverage Ratio: 6.8 to 1.00 (covenant min |
+| `q06` | answered | 1007 | $1,250,000,000 at any time outstanding. The Revolving Credit Facility matures on June 30, 2031. [1] |
+| `q07` | answered | 1011 | The Borrower shall not make restricted payments in any fiscal year [1] |
+| `q08` | answered | 917 | Section 8.3 Cross-Default [1] |
+| `q09` | answered | 1003 | Refrigerant charge 480 kg per circuit [2] |
+| `q10` | answered | 584 | Oil change (POE ISO 68, 38 L) 4,000 operating hours or 12 months, whichever comes first [1] |
+| `q11` | answered | 848 | When reinstalling the bearing cap bolts, torque them to **45 N·m** in a star pattern in two passes. [1] |
+| `q12` | answered | 625 | E-41 Condenser water flow loss Check pump status, strainer and differential pressure switch [1] |
+| `q13` | answered | 589 | A condenser approach temperature above **4.2 K** triggers a maintenance alarm; it usually indicates [1] |
+| `q14` | answered | 815 | The CX-900 achieves 0.52 kW/ton at full load under AHRI 550/590 conditions. Part-load performance [1] |
+| `q15` | answered | 869 | The audit opinion was unqualified: the financial statements present fairly, in all material respects, the financial position of the Company in accordance with a |
+| `q16` | answered | 806 | For fiscal year 2025, management expects revenue of $5,050 million to $5,200 million, an adjusted EBITDA margin of 17.8% to 18.2%, an effective tax rate of 23.5 |
+| `q17` | answered | 933 | For fiscal year 2025, management expects revenue of $5,050 million to $5,200 million, an adjusted EBITDA margin of 17.8% to 18.2%, an effective tax rate of 23.5 |
+| `q18` | answered | 986 | 4. Restricted Payments made in fiscal 2024: $184,000,000 (basket $250,000,000) - COMPLIANT. [1] |
+| `q19` | abstained | 657 | I don't know. The provided documents do not contain enough information to answer this question. |
+| `q20` | abstained | 801 | I don't know. The provided documents do not contain enough information to answer this question. |
+
+
+artefacts: /home/runner/work/RAG-with-evaluation-pipeline/RAG-with-evaluation-pipeline/eval/reports/latest.json | /home/runner/work/RAG-with-evaluation-pipeline/RAG-with-evaluation-pipeline/eval/reports/latest.md | /home/runner/work/RAG-with-evaluation-pipeline/RAG-with-evaluation-pipeline/eval/reports/history/20261202T154006Z-3dbe57b3def2.jsonl
+GATE: PASS
