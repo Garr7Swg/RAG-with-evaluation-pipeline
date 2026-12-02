@@ -1,38 +1,38 @@
-15:21:30 INFO    ragkit.cli.eval :: running 20 questions (mode=extractive, judge=heuristic)
-15:21:33 INFO    ragkit.embeddings :: loading embedding model BAAI/bge-small-en-v1.5 (first run downloads ~130 MB)
-Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 12381.20it/s]
+15:32:02 INFO    ragkit.cli.eval :: running 20 questions (mode=extractive, judge=heuristic)
+15:32:06 INFO    ragkit.embeddings :: loading embedding model BAAI/bge-small-en-v1.5 (first run downloads ~130 MB)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 11492.35it/s]
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
 /home/runner/work/RAG-with-evaluation-pipeline/RAG-with-evaluation-pipeline/src/ragkit/embeddings.py:66: FutureWarning: The `get_sentence_embedding_dimension` method has been renamed to `get_embedding_dimension`.
   self._dim = int(self._model.get_sentence_embedding_dimension() or 0)
-15:21:34 INFO    ragkit.embeddings :: embedding model ready (dim=384)
-15:21:34 INFO    ragkit.vectorstore :: Chroma collection 'enterprise_docs' ready (40 vectors)
-15:21:34 INFO    ragkit.rerank :: loading reranker cross-encoder/ms-marco-MiniLM-L-6-v2
-Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]Loading weights: 100%|██████████| 105/105 [00:00<00:00, 11857.89it/s]
-15:21:38 INFO    ragkit.eval.runner :: [1/20] q01 took 8485 ms (answered)
-15:21:39 INFO    ragkit.eval.runner :: [2/20] q02 took 457 ms (answered)
-15:21:39 INFO    ragkit.eval.runner :: [3/20] q03 took 532 ms (answered)
-15:21:40 INFO    ragkit.eval.runner :: [4/20] q04 took 539 ms (answered)
-15:21:40 INFO    ragkit.eval.runner :: [5/20] q05 took 525 ms (answered)
-15:21:41 INFO    ragkit.eval.runner :: [6/20] q06 took 548 ms (answered)
-15:21:41 INFO    ragkit.eval.runner :: [7/20] q07 took 528 ms (answered)
-15:21:42 INFO    ragkit.eval.runner :: [8/20] q08 took 481 ms (answered)
-15:21:42 INFO    ragkit.eval.runner :: [9/20] q09 took 518 ms (answered)
-15:21:43 INFO    ragkit.eval.runner :: [10/20] q10 took 286 ms (answered)
-15:21:43 INFO    ragkit.eval.runner :: [11/20] q11 took 432 ms (answered)
-15:21:43 INFO    ragkit.eval.runner :: [12/20] q12 took 310 ms (answered)
-15:21:44 INFO    ragkit.eval.runner :: [13/20] q13 took 275 ms (answered)
-15:21:44 INFO    ragkit.eval.runner :: [14/20] q14 took 375 ms (answered)
-15:21:45 INFO    ragkit.eval.runner :: [15/20] q15 took 429 ms (answered)
-15:21:45 INFO    ragkit.eval.runner :: [16/20] q16 took 376 ms (answered)
-15:21:45 INFO    ragkit.eval.runner :: [17/20] q17 took 455 ms (answered)
-15:21:46 INFO    ragkit.eval.runner :: [18/20] q18 took 490 ms (answered)
-15:21:46 INFO    ragkit.eval.runner :: [19/20] q19 took 308 ms (abstained)
-15:21:47 INFO    ragkit.eval.runner :: [20/20] q20 took 366 ms (abstained)
-15:21:47 WARNING ragkit.eval.report :: baseline was produced by 'ragas', not 'heuristic'; ignoring it
+15:32:06 INFO    ragkit.embeddings :: embedding model ready (dim=384)
+15:32:06 INFO    ragkit.vectorstore :: Chroma collection 'enterprise_docs' ready (40 vectors)
+15:32:06 INFO    ragkit.rerank :: loading reranker cross-encoder/ms-marco-MiniLM-L-6-v2
+Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]Loading weights: 100%|██████████| 105/105 [00:00<00:00, 10735.75it/s]
+15:32:07 INFO    ragkit.eval.runner :: [1/20] q01 took 5318 ms (answered)
+15:32:08 INFO    ragkit.eval.runner :: [2/20] q02 took 517 ms (answered)
+15:32:08 INFO    ragkit.eval.runner :: [3/20] q03 took 584 ms (answered)
+15:32:09 INFO    ragkit.eval.runner :: [4/20] q04 took 598 ms (answered)
+15:32:09 INFO    ragkit.eval.runner :: [5/20] q05 took 583 ms (answered)
+15:32:10 INFO    ragkit.eval.runner :: [6/20] q06 took 605 ms (answered)
+15:32:11 INFO    ragkit.eval.runner :: [7/20] q07 took 576 ms (answered)
+15:32:11 INFO    ragkit.eval.runner :: [8/20] q08 took 528 ms (answered)
+15:32:12 INFO    ragkit.eval.runner :: [9/20] q09 took 566 ms (answered)
+15:32:12 INFO    ragkit.eval.runner :: [10/20] q10 took 339 ms (answered)
+15:32:13 INFO    ragkit.eval.runner :: [11/20] q11 took 487 ms (answered)
+15:32:13 INFO    ragkit.eval.runner :: [12/20] q12 took 365 ms (answered)
+15:32:13 INFO    ragkit.eval.runner :: [13/20] q13 took 350 ms (answered)
+15:32:14 INFO    ragkit.eval.runner :: [14/20] q14 took 456 ms (answered)
+15:32:14 INFO    ragkit.eval.runner :: [15/20] q15 took 489 ms (answered)
+15:32:15 INFO    ragkit.eval.runner :: [16/20] q16 took 446 ms (answered)
+15:32:15 INFO    ragkit.eval.runner :: [17/20] q17 took 541 ms (answered)
+15:32:16 INFO    ragkit.eval.runner :: [18/20] q18 took 555 ms (answered)
+15:32:16 INFO    ragkit.eval.runner :: [19/20] q19 took 379 ms (abstained)
+15:32:17 INFO    ragkit.eval.runner :: [20/20] q20 took 452 ms (abstained)
+15:32:17 WARNING ragkit.eval.report :: baseline was produced by 'ragas', not 'heuristic'; ignoring it
 # RAG Evaluation Report
 
-**Generated:** 2026-12-02T15:21:47+00:00
-**Commit:** `8f9afe9b58de`
+**Generated:** 2026-12-02T15:32:17+00:00
+**Commit:** `29fb368dd604`
 **Judge:** `heuristic` (answer mode: `extractive`)
 **Gate:** ✅ PASS
 
@@ -49,7 +49,7 @@ Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF
 | `context_precision` | 0.438 |
 | `abstention_accuracy` | 0.900 |
 | `answer_rate` | 0.800 |
-| `mean_latency_ms` | 835.700 |
+| `mean_latency_ms` | 736.800 |
 
 ## Gate
 
@@ -76,27 +76,27 @@ Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF
 
 | # | Behaviour | Latency (ms) | Answer (truncated) |
 | --- | --- | --- | --- |
-| `q01` | answered | 8485 | Consolidated revenue for fiscal year 2024 was $4,812 million, an increase of 7.4% from $4,480 million in fiscal year 2023. [2] |
-| `q02` | answered | 457 | Adjusted EBITDA margin 17.5% 17.2% +30 bps [4] |
-| `q03` | answered | 532 | Net income was $388 million and diluted earnings per share were $2.41. [1] |
-| `q04` | answered | 539 | 1. Consolidated Net Leverage Ratio: 1.61 to 1.00 (covenant maximum 3.50 to 1.00) - COMPLIANT. 2. Consolidated Interest Coverage Ratio: 6.8 to 1.00 (covenant min |
-| `q05` | answered | 525 | 1. Consolidated Net Leverage Ratio: 1.61 to 1.00 (covenant maximum 3.50 to 1.00) - COMPLIANT. 2. Consolidated Interest Coverage Ratio: 6.8 to 1.00 (covenant min |
-| `q06` | answered | 548 | $1,250,000,000 at any time outstanding. The Revolving Credit Facility matures on June 30, 2031. [1] |
-| `q07` | answered | 528 | The Borrower shall not make restricted payments in any fiscal year [1] |
-| `q08` | answered | 481 | Section 8.3 Cross-Default [1] |
-| `q09` | answered | 518 | Refrigerant charge 480 kg per circuit [2] |
-| `q10` | answered | 286 | Oil change (POE ISO 68, 38 L) 4,000 operating hours or 12 months, whichever comes first [1] |
-| `q11` | answered | 432 | When reinstalling the bearing cap bolts, torque them to **45 N·m** in a star pattern in two passes. [1] |
-| `q12` | answered | 310 | E-41 Condenser water flow loss Check pump status, strainer and differential pressure switch [1] |
-| `q13` | answered | 275 | A condenser approach temperature above **4.2 K** triggers a maintenance alarm; it usually indicates [1] |
-| `q14` | answered | 375 | The CX-900 achieves 0.52 kW/ton at full load under AHRI 550/590 conditions. Part-load performance [1] |
-| `q15` | answered | 429 | The audit opinion was unqualified: the financial statements present fairly, in all material respects, the financial position of the Company in accordance with a |
-| `q16` | answered | 376 | For fiscal year 2025, management expects revenue of $5,050 million to $5,200 million, an adjusted EBITDA margin of 17.8% to 18.2%, an effective tax rate of 23.5 |
-| `q17` | answered | 455 | For fiscal year 2025, management expects revenue of $5,050 million to $5,200 million, an adjusted EBITDA margin of 17.8% to 18.2%, an effective tax rate of 23.5 |
-| `q18` | answered | 490 | 4. Restricted Payments made in fiscal 2024: $184,000,000 (basket $250,000,000) - COMPLIANT. [1] |
-| `q19` | abstained | 308 | I don't know. The provided documents do not contain enough information to answer this question. |
-| `q20` | abstained | 366 | I don't know. The provided documents do not contain enough information to answer this question. |
+| `q01` | answered | 5318 | Consolidated revenue for fiscal year 2024 was $4,812 million, an increase of 7.4% from $4,480 million in fiscal year 2023. [2] |
+| `q02` | answered | 517 | Adjusted EBITDA margin 17.5% 17.2% +30 bps [4] |
+| `q03` | answered | 584 | Net income was $388 million and diluted earnings per share were $2.41. [1] |
+| `q04` | answered | 598 | 1. Consolidated Net Leverage Ratio: 1.61 to 1.00 (covenant maximum 3.50 to 1.00) - COMPLIANT. 2. Consolidated Interest Coverage Ratio: 6.8 to 1.00 (covenant min |
+| `q05` | answered | 583 | 1. Consolidated Net Leverage Ratio: 1.61 to 1.00 (covenant maximum 3.50 to 1.00) - COMPLIANT. 2. Consolidated Interest Coverage Ratio: 6.8 to 1.00 (covenant min |
+| `q06` | answered | 605 | $1,250,000,000 at any time outstanding. The Revolving Credit Facility matures on June 30, 2031. [1] |
+| `q07` | answered | 576 | The Borrower shall not make restricted payments in any fiscal year [1] |
+| `q08` | answered | 528 | Section 8.3 Cross-Default [1] |
+| `q09` | answered | 566 | Refrigerant charge 480 kg per circuit [2] |
+| `q10` | answered | 339 | Oil change (POE ISO 68, 38 L) 4,000 operating hours or 12 months, whichever comes first [1] |
+| `q11` | answered | 487 | When reinstalling the bearing cap bolts, torque them to **45 N·m** in a star pattern in two passes. [1] |
+| `q12` | answered | 365 | E-41 Condenser water flow loss Check pump status, strainer and differential pressure switch [1] |
+| `q13` | answered | 350 | A condenser approach temperature above **4.2 K** triggers a maintenance alarm; it usually indicates [1] |
+| `q14` | answered | 456 | The CX-900 achieves 0.52 kW/ton at full load under AHRI 550/590 conditions. Part-load performance [1] |
+| `q15` | answered | 489 | The audit opinion was unqualified: the financial statements present fairly, in all material respects, the financial position of the Company in accordance with a |
+| `q16` | answered | 446 | For fiscal year 2025, management expects revenue of $5,050 million to $5,200 million, an adjusted EBITDA margin of 17.8% to 18.2%, an effective tax rate of 23.5 |
+| `q17` | answered | 541 | For fiscal year 2025, management expects revenue of $5,050 million to $5,200 million, an adjusted EBITDA margin of 17.8% to 18.2%, an effective tax rate of 23.5 |
+| `q18` | answered | 555 | 4. Restricted Payments made in fiscal 2024: $184,000,000 (basket $250,000,000) - COMPLIANT. [1] |
+| `q19` | abstained | 379 | I don't know. The provided documents do not contain enough information to answer this question. |
+| `q20` | abstained | 452 | I don't know. The provided documents do not contain enough information to answer this question. |
 
 
-artefacts: /home/runner/work/RAG-with-evaluation-pipeline/RAG-with-evaluation-pipeline/eval/reports/latest.json | /home/runner/work/RAG-with-evaluation-pipeline/RAG-with-evaluation-pipeline/eval/reports/latest.md | /home/runner/work/RAG-with-evaluation-pipeline/RAG-with-evaluation-pipeline/eval/reports/history/20261202T152147Z-8f9afe9b58de.jsonl
+artefacts: /home/runner/work/RAG-with-evaluation-pipeline/RAG-with-evaluation-pipeline/eval/reports/latest.json | /home/runner/work/RAG-with-evaluation-pipeline/RAG-with-evaluation-pipeline/eval/reports/latest.md | /home/runner/work/RAG-with-evaluation-pipeline/RAG-with-evaluation-pipeline/eval/reports/history/20261202T153217Z-29fb368dd604.jsonl
 GATE: PASS
