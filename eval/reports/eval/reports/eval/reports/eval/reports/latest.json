@@ -1,28 +1,28 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-02T15:21:47+00:00",
-  "git_sha": "8f9afe9b58de",
-  "judge": "heuristic",
-  "answer_mode": "extractive",
+  "generated_at": "2026-11-21T15:09:12+00:00",
+  "git_sha": "unknown",
+  "judge": "ragas",
+  "answer_mode": "llm",
   "metrics": {
-    "faithfulness": 1.0,
-    "answer_relevancy": 0.6952,
-    "context_recall": 0.9434,
+    "faithfulness": 0.7333,
+    "answer_relevancy": 0.9116,
+    "context_recall": 1.0,
     "numeric_fidelity": 1.0,
     "hit_rate": 1.0,
     "mrr": 1.0,
     "context_precision": 0.4375,
-    "abstention_accuracy": 0.9,
-    "answer_rate": 0.8,
-    "mean_latency_ms": 835.7
+    "abstention_accuracy": 0.95,
+    "answer_rate": 0.75,
+    "mean_latency_ms": 4313.4
   },
   "gate": {
     "passed": true,
     "failures": [],
-    "mode": "heuristic"
+    "mode": "ragas"
   },
   "notes": [
-    "Answer mode is `extractive`: a deterministic no-LLM baseline is used so the gate can run on a CI runner without a model server. Faithfulness here reflects extractive grounding, not generative quality."
+    "Ragas scored 15 answered samples with `qwen2.5:3b-instruct`."
   ],
   "config": {
     "llm_provider": "ollama",
@@ -32,14 +32,14 @@
     "chunk_max_chars": 1400,
     "semantic_percentile": 88.0,
     "top_k_final": 5,
-    "rerank_min_score": 0.15,
+    "rerank_min_score": 0.2,
     "grounding_min_overlap": 0.3,
     "vector_backend": "chroma"
   },
   "environment": {
-    "python": "3.12.16",
-    "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43",
-    "ci": true
+    "python": "3.13.17",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "ci": false
   },
   "records": [
     {
@@ -52,7 +52,7 @@
         "multi-fact"
       ],
       "difficulty": "easy",
-      "answer": "Consolidated revenue for fiscal year 2024 was $4,812 million, an increase of 7.4% from $4,480 million in fiscal year 2023. [2]",
+      "answer": "Northwind's total revenue in fiscal 2024 was $4,812 million, which grew by 7.4% from $4,480 million in fiscal year 2023. [2]",
       "contexts": [
         "5. Risk Factors\n**Cybersecurity.** Northwind maintains a security program aligned to the NIST Cybersecurity Framework. The Company experienced no material cybersecurity incidents in fiscal 2024. A security incident affecting operational technology at a manufacturing site remains a principal risk.\n**Climate and energy transition.** Scope 1 and Scope 2 greenhouse gas emissions declined 12% year over year. Future carbon pricing could increase electricity costs at foundry operations.\n**Customer concentration.** The largest customer represented 6% of consolidated revenue in fiscal 2024.",
         "1. Financial Highlights\n| Operating cash flow | $612 million | $548 million | +11.7% |\n| Capital expenditures | $296 million | $268 million | +10.4% |\n| Free cash flow | $316 million | $280 million | +12.9% |\n| Research and development | $214 million | $191 million | +12.0% |\nConsolidated revenue for fiscal year 2024 was $4,812 million, an increase of 7.4% from $4,480 million in fiscal year 2023. Adjusted EBITDA was $842 million, equal to 17.5% of revenue. Net income was $388 million and diluted earnings per share were $2.41. Gross margin expanded 150 basis points to 34.6%, driven by price realization and a richer mix in Digital & Services. Research and development expense was $214 million, or 4.4% of revenue. Capital expenditures were $296 million and free cash flow was $316 million. The effective tax rate for fiscal year 2024 was 21.8%.",
@@ -72,7 +72,7 @@
       ],
       "abstained": false,
       "abstain_reason": "ok",
-      "latency_ms": 8485.2,
+      "latency_ms": 22856.5,
       "retrieved": [
         {
           "chunk_id": "65001475fe16-0001-009-9ebcef24",
@@ -135,7 +135,7 @@
         "margin"
       ],
       "difficulty": "easy",
-      "answer": "Adjusted EBITDA margin 17.5% 17.2% +30 bps [4]",
+      "answer": "For fiscal year 2024, the adjusted EBITDA margin was 17.5%, as shown in [2]'s Financial Highlights section.",
       "contexts": [
         "4. Guidance\nFor fiscal year 2025, management expects revenue of $5,050 million to $5,200 million, an adjusted EBITDA margin of 17.8% to 18.2%, an effective tax rate of 23.5%, and capital expenditures of approximately 4.5% of revenue. Guidance assumes no material change in tariff policy and a neutral foreign-exchange environment.",
         "1. Financial Highlights\n| Operating cash flow | $612 million | $548 million | +11.7% |\n| Capital expenditures | $296 million | $268 million | +10.4% |\n| Free cash flow | $316 million | $280 million | +12.9% |\n| Research and development | $214 million | $191 million | +12.0% |\nConsolidated revenue for fiscal year 2024 was $4,812 million, an increase of 7.4% from $4,480 million in fiscal year 2023. Adjusted EBITDA was $842 million, equal to 17.5% of revenue. Net income was $388 million and diluted earnings per share were $2.41. Gross margin expanded 150 basis points to 34.6%, driven by price realization and a richer mix in Digital & Services. Research and development expense was $214 million, or 4.4% of revenue. Capital expenditures were $296 million and free cash flow was $316 million. The effective tax rate for fiscal year 2024 was 21.8%.",
@@ -145,17 +145,17 @@
       ],
       "citations": [
         {
-          "index": 4,
-          "chunk_id": "65001475fe16-0001-002-132e7b1b",
+          "index": 2,
+          "chunk_id": "65001475fe16-0001-003-54be0e90",
           "source": "northwind_annual_report_fy2024.md",
           "page": 1,
-          "snippet": "1. Financial Highlights | Revenue | $4,812 million | $4,480 million | +7.4% | | Gross margin | 34.6% | 33.1% | +150 bps | | Adjusted EBITDA | $842 million | $772 million | +9.1% | | Adjusted EBITDA margin | 17.5% | 17.2% | +30 bps | | Net income | $388 million | $341 million | +…",
-          "score": 0.4964
+          "snippet": "1. Financial Highlights | Operating cash flow | $612 million | $548 million | +11.7% | | Capital expenditures | $296 million | $268 million | +10.4% | | Free cash flow | $316 million | $280 million | +12.9% | | Research and development | $214 million | $191 million | +12.0% | Co…",
+          "score": 0.9967
         }
       ],
       "abstained": false,
       "abstain_reason": "ok",
-      "latency_ms": 457.1,
+      "latency_ms": 3649.7,
       "retrieved": [
         {
           "chunk_id": "65001475fe16-0001-007-7dbf900c",
@@ -218,7 +218,7 @@
         "eps"
       ],
       "difficulty": "easy",
-      "answer": "Net income was $388 million and diluted earnings per share were $2.41. [1]",
+      "answer": "In fiscal 2024, diluted earnings per share were $2.41 [1].",
       "contexts": [
         "1. Financial Highlights\n| Operating cash flow | $612 million | $548 million | +11.7% |\n| Capital expenditures | $296 million | $268 million | +10.4% |\n| Free cash flow | $316 million | $280 million | +12.9% |\n| Research and development | $214 million | $191 million | +12.0% |\nConsolidated revenue for fiscal year 2024 was $4,812 million, an increase of 7.4% from $4,480 million in fiscal year 2023. Adjusted EBITDA was $842 million, equal to 17.5% of revenue. Net income was $388 million and diluted earnings per share were $2.41. Gross margin expanded 150 basis points to 34.6%, driven by price realization and a richer mix in Digital & Services. Research and development expense was $214 million, or 4.4% of revenue. Capital expenditures were $296 million and free cash flow was $316 million. The effective tax rate for fiscal year 2024 was 21.8%.",
         "3. Liquidity and Capital Resources\nCash and cash equivalents were $486 million at December 31, 2024. Total debt was $1,846 million, resulting in net debt of $1,360 million and net leverage of 1.61x adjusted EBITDA. The Company's $1,250 million revolving credit facility matures on June 30, 2031, and its $600 million term loan B matures on March 15, 2029. Inventory was $742 million, days sales outstanding was 63 days and days inventory outstanding was 96 days. Operating lease liabilities were $180 million. Goodwill of $2,140 million is tested annually for impairment; the Digital & Services reporting unit had 22% headroom over its carrying value at the 2024 test date.\nThe Company pays an annual dividend of $0.92 per share, representing a payout ratio of 38%. Fiscal 2024 marked the tenth consecutive annual dividend increase. The share repurchase authorization has $75 million remaining out of $150 million. Management intends to prioritize debt reduction and bolt-on acquisitions over accelerated buybacks in fiscal 2025.",
@@ -238,7 +238,7 @@
       ],
       "abstained": false,
       "abstain_reason": "ok",
-      "latency_ms": 532.2,
+      "latency_ms": 3730.0,
       "retrieved": [
         {
           "chunk_id": "65001475fe16-0001-003-54be0e90",
@@ -301,7 +301,7 @@
         "multi-hop"
       ],
       "difficulty": "medium",
-      "answer": "1. Consolidated Net Leverage Ratio: 1.61 to 1.00 (covenant maximum 3.50 to 1.00) - COMPLIANT. 2. Consolidated Interest Coverage Ratio: 6.8 to 1.00 (covenant minimum 2.75 to 1.00) - COMPLIANT. 3. Minimum Liquidity: $612,000,000 of unrestricted cash and availability (minimum $150,000,000) [1]",
+      "answer": "Northwind's actual consolidated net leverage ratio is 1.61 to 1.00, which is compliant with the maximum allowed by its credit agreement, which is 3.50 to 1.00. [1]",
       "contexts": [
         "COMPLIANCE CERTIFICATE - FISCAL YEAR ENDED DECEMBER 31, 2024\n1. Consolidated Net Leverage Ratio: 1.61 to 1.00 (covenant maximum 3.50 to 1.00) - COMPLIANT. 2. Consolidated Interest Coverage Ratio: 6.8 to 1.00 (covenant minimum 2.75 to 1.00) - COMPLIANT. 3. Minimum Liquidity: $612,000,000 of unrestricted cash and availability (minimum $150,000,000) -\nCOMPLIANT.\n4. Restricted Payments made in fiscal 2024: $184,000,000 (basket $250,000,000) - COMPLIANT.\nCertified by Marcus Ohara, Executive Vice President and Chief Financial Officer.",
         "Section 7.3 Restricted Payments\npreceding fiscal year, so long as no Default exists and the Consolidated Net Leverage Ratio is not\ngreater than 3.00 to 1.00 on a pro forma basis.\nSection 7.4 Indebtedness\nThe Borrower may incur additional unsecured indebtedness up to an\naggregate basket of $400,000,000 for permitted acquisitions, plus a general basket of $150,000,000.",
@@ -321,7 +321,7 @@
       ],
       "abstained": false,
       "abstain_reason": "ok",
-      "latency_ms": 538.7,
+      "latency_ms": 3902.7,
       "retrieved": [
         {
           "chunk_id": "57ee687c1e2e-0001-024-824cadbf",
@@ -383,7 +383,7 @@
         "covenants"
       ],
       "difficulty": "easy",
-      "answer": "1. Consolidated Net Leverage Ratio: 1.61 to 1.00 (covenant maximum 3.50 to 1.00) - COMPLIANT. 2. Consolidated Interest Coverage Ratio: 6.8 to 1.00 (covenant minimum 2.75 to 1.00) - COMPLIANT. 3. Minimum Liquidity: $612,000,000 of unrestricted cash and availability (minimum $150,000,000) [2]",
+      "answer": "The minimum consolidated interest coverage ratio the borrower must maintain is 2.75 to 1.00. [1]",
       "contexts": [
         "Section 7.2 Minimum Interest Coverage\nThe Borrower shall not permit the Consolidated Interest\nCoverage Ratio for any period of four consecutive fiscal quarters to be less than 2.75 to 1.00.\nSection 7.3 Restricted Payments\nThe Borrower shall not make restricted payments in any fiscal year\nin an aggregate amount exceeding $250,000,000 plus 50% of Excess Cash Flow for the immediately",
         "COMPLIANCE CERTIFICATE - FISCAL YEAR ENDED DECEMBER 31, 2024\n1. Consolidated Net Leverage Ratio: 1.61 to 1.00 (covenant maximum 3.50 to 1.00) - COMPLIANT. 2. Consolidated Interest Coverage Ratio: 6.8 to 1.00 (covenant minimum 2.75 to 1.00) - COMPLIANT. 3. Minimum Liquidity: $612,000,000 of unrestricted cash and availability (minimum $150,000,000) -\nCOMPLIANT.\n4. Restricted Payments made in fiscal 2024: $184,000,000 (basket $250,000,000) - COMPLIANT.\nCertified by Marcus Ohara, Executive Vice President and Chief Financial Officer.",
@@ -393,17 +393,17 @@
       ],
       "citations": [
         {
-          "index": 2,
-          "chunk_id": "57ee687c1e2e-0001-024-824cadbf",
+          "index": 1,
+          "chunk_id": "57ee687c1e2e-0001-009-bf3c4b57",
           "source": "northwind_credit_agreement_excerpt.txt",
           "page": 1,
-          "snippet": "COMPLIANCE CERTIFICATE - FISCAL YEAR ENDED DECEMBER 31, 2024 1. Consolidated Net Leverage Ratio: 1.61 to 1.00 (covenant maximum 3.50 to 1.00) - COMPLIANT. 2. Consolidated Interest Coverage Ratio: 6.8 to 1.00 (covenant minimum 2.75 to 1.00) - COMPLIANT. 3. Minimum Liquidity: $612…",
-          "score": 0.974
+          "snippet": "Section 7.2 Minimum Interest Coverage The Borrower shall not permit the Consolidated Interest Coverage Ratio for any period of four consecutive fiscal quarters to be less than 2.75 to 1.00. Section 7.3 Restricted Payments The Borrower shall not make restricted payments in any fi…",
+          "score": 0.9996
         }
       ],
       "abstained": false,
       "abstain_reason": "ok",
-      "latency_ms": 525.4,
+      "latency_ms": 3820.6,
       "retrieved": [
         {
           "chunk_id": "57ee687c1e2e-0001-009-bf3c4b57",
@@ -466,7 +466,7 @@
         "dates"
       ],
       "difficulty": "easy",
-      "answer": "$1,250,000,000 at any time outstanding. The Revolving Credit Facility matures on June 30, 2031. [1]",
+      "answer": "The revolving credit facility is $1,250 million and it matures on June 30, 2031. [1][2]",
       "contexts": [
         "Section 2.1 Revolving Credit Facility\nSubject to the terms hereof, the Lenders severally agree to\nmake revolving loans to the Borrower in an aggregate principal amount not to exceed\n$1,250,000,000 at any time outstanding. The Revolving Credit Facility matures on June 30, 2031.",
         "3. Liquidity and Capital Resources\nCash and cash equivalents were $486 million at December 31, 2024. Total debt was $1,846 million, resulting in net debt of $1,360 million and net leverage of 1.61x adjusted EBITDA. The Company's $1,250 million revolving credit facility matures on June 30, 2031, and its $600 million term loan B matures on March 15, 2029. Inventory was $742 million, days sales outstanding was 63 days and days inventory outstanding was 96 days. Operating lease liabilities were $180 million. Goodwill of $2,140 million is tested annually for impairment; the Digital & Services reporting unit had 22% headroom over its carrying value at the 2024 test date.\nThe Company pays an annual dividend of $0.92 per share, representing a payout ratio of 38%. Fiscal 2024 marked the tenth consecutive annual dividend increase. The share repurchase authorization has $75 million remaining out of $150 million. Management intends to prioritize debt reduction and bolt-on acquisitions over accelerated buybacks in fiscal 2025.",
@@ -482,11 +482,19 @@
           "page": 1,
           "snippet": "Section 2.1 Revolving Credit Facility Subject to the terms hereof, the Lenders severally agree to make revolving loans to the Borrower in an aggregate principal amount not to exceed $1,250,000,000 at any time outstanding. The Revolving Credit Facility matures on June 30, 2031.",
           "score": 0.9982
+        },
+        {
+          "index": 2,
+          "chunk_id": "65001475fe16-0001-006-c45a3c39",
+          "source": "northwind_annual_report_fy2024.md",
+          "page": 1,
+          "snippet": "3. Liquidity and Capital Resources Cash and cash equivalents were $486 million at December 31, 2024. Total debt was $1,846 million, resulting in net debt of $1,360 million and net leverage of 1.61x adjusted EBITDA. The Company's $1,250 million revolving credit facility matures o…",
+          "score": 0.9894
         }
       ],
       "abstained": false,
       "abstain_reason": "ok",
-      "latency_ms": 547.5,
+      "latency_ms": 3697.7,
       "retrieved": [
         {
           "chunk_id": "57ee687c1e2e-0001-004-43e94762",
@@ -549,7 +557,7 @@
         "basket"
       ],
       "difficulty": "medium",
-      "answer": "The Borrower shall not make restricted payments in any fiscal year [1]",
+      "answer": "I don't know. The provided documents do not contain enough information to answer this question.",
       "contexts": [
         "Section 7.2 Minimum Interest Coverage\nThe Borrower shall not permit the Consolidated Interest\nCoverage Ratio for any period of four consecutive fiscal quarters to be less than 2.75 to 1.00.\nSection 7.3 Restricted Payments\nThe Borrower shall not make restricted payments in any fiscal year\nin an aggregate amount exceeding $250,000,000 plus 50% of Excess Cash Flow for the immediately",
         "Section 7.3 Restricted Payments\npreceding fiscal year, so long as no Default exists and the Consolidated Net Leverage Ratio is not\ngreater than 3.00 to 1.00 on a pro forma basis.\nSection 7.4 Indebtedness\nThe Borrower may incur additional unsecured indebtedness up to an\naggregate basket of $400,000,000 for permitted acquisitions, plus a general basket of $150,000,000.",
@@ -557,19 +565,10 @@
         "NORTHWIND INDUSTRIAL GROUP, INC.\nCREDIT AGREEMENT - EXCERPT\nDated as of June 30, 2024\nAmong Northwind Industrial Group, Inc., as Borrower, the Lenders party hereto,\nand Meridian Trust Bank, N.A., as Administrative Agent.",
         "Annual Report — Fiscal Year 2024 (Form 10-K excerpt)\nNorthwind Industrial Group, Inc. (\"Northwind\", \"the Company\", NYSE: **NWIG**) designs and manufactures flow control equipment, thermal management systems and industrial digital services for process, power and semiconductor customers. The Company was founded in 1974, is headquartered in Columbus, Ohio, completed its initial public offering in 1998, and employed **12,480** people at December 31, 2024 (11,910 at December 31, 2023)."
       ],
-      "citations": [
-        {
-          "index": 1,
-          "chunk_id": "57ee687c1e2e-0001-009-bf3c4b57",
-          "source": "northwind_credit_agreement_excerpt.txt",
-          "page": 1,
-          "snippet": "Section 7.2 Minimum Interest Coverage The Borrower shall not permit the Consolidated Interest Coverage Ratio for any period of four consecutive fiscal quarters to be less than 2.75 to 1.00. Section 7.3 Restricted Payments The Borrower shall not make restricted payments in any fi…",
-          "score": 0.934
-        }
-      ],
-      "abstained": false,
-      "abstain_reason": "ok",
-      "latency_ms": 527.5,
+      "citations": [],
+      "abstained": true,
+      "abstain_reason": "unsupported_number:2024",
+      "latency_ms": 4758.2,
       "retrieved": [
         {
           "chunk_id": "57ee687c1e2e-0001-009-bf3c4b57",
@@ -632,7 +631,7 @@
         "default"
       ],
       "difficulty": "medium",
-      "answer": "Section 8.3 Cross-Default [1]",
+      "answer": "The cross-default threshold in the credit agreement is an aggregate principal amount exceeding $50,000,000.",
       "contexts": [
         "Section 8.2 Reporting Default\nFailure to deliver financial statements or a compliance certificate\nwhen required, if such failure continues for thirty (30) days after written notice from the\nAdministrative Agent.\nSection 8.3 Cross-Default\nAny other indebtedness of the Borrower or its subsidiaries in an\naggregate principal amount exceeding $50,000,000 becomes due and payable prior to its stated\nmaturity as a result of a default.",
         "Section 2.1 Revolving Credit Facility\nSubject to the terms hereof, the Lenders severally agree to\nmake revolving loans to the Borrower in an aggregate principal amount not to exceed\n$1,250,000,000 at any time outstanding. The Revolving Credit Facility matures on June 30, 2031.",
@@ -652,7 +651,7 @@
       ],
       "abstained": false,
       "abstain_reason": "ok",
-      "latency_ms": 480.6,
+      "latency_ms": 3452.1,
       "retrieved": [
         {
           "chunk_id": "57ee687c1e2e-0001-019-63cf0621",
@@ -715,7 +714,7 @@
         "specification"
       ],
       "difficulty": "easy",
-      "answer": "Refrigerant charge 480 kg per circuit [2]",
+      "answer": "The CX-900 uses R-513A as its refrigerant and the refrigerant charge per circuit is 480 kg. [1][2]",
       "contexts": [
         "1. Specifications\n| Controller protocol | Modbus RTU and BACnet MS/TP |\n| Warranty | 24 months from commissioning or 30 months from shipment, whichever is earlier |\n1. Specifications\nR-513A is a low-pressure refrigerant with zero ozone-depletion potential. The CX-900 uses a single\ncentrifugal compressor per circuit and a falling-film evaporator.",
         "1. Specifications\n| Parameter | Value |\n| --- | --- |\n| Nominal cooling capacity | 900 tons (3,165 kW) |\n| Refrigerant | R-513A |\n| Refrigerant charge | 480 kg per circuit |\n| Oil type | Polyolester (POE), ISO 68 viscosity grade |\n| Oil charge | 38 L per circuit |\n| Electrical supply | 460 V, 3-phase, 60 Hz |\n| Maximum input power | 640 kW |\n| Evaporator design flow | 545 m³/h |\n| Condenser design flow | 655 m³/h |\n| Full-load efficiency | 0.52 kW/ton at AHRI 550/590 conditions |\n| Maximum condenser water temperature | 38 °C |\n| Vibration limit | 4.5 mm/s RMS at the compressor bearing housing |",
@@ -724,6 +723,14 @@
         "5. Risk Factors\n**Supplier concentration.** Two suppliers of precision castings accounted for 31% of direct material spend in fiscal 2024, and the impeller used in the CX-900 chiller is single-sourced. A sustained interruption at either supplier could delay shipments.\n**Tariffs and trade policy.** Section 301 tariffs on imported motors increased cost of goods sold by $18 million in fiscal 2024. The Company is qualifying alternative motor suppliers in Vietnam and expects to recover approximately half of that cost through pricing in fiscal 2025."
       ],
       "citations": [
+        {
+          "index": 1,
+          "chunk_id": "ebba51014151-0001-002-bf17d133",
+          "source": "cx900_chiller_service_manual.md",
+          "page": 1,
+          "snippet": "1. Specifications | Controller protocol | Modbus RTU and BACnet MS/TP | | Warranty | 24 months from commissioning or 30 months from shipment, whichever is earlier | 1. Specifications R-513A is a low-pressure refrigerant with zero ozone-depletion potential. The CX-900 uses a sing…",
+          "score": 0.9972
+        },
         {
           "index": 2,
           "chunk_id": "ebba51014151-0001-001-a0394ee5",
@@ -735,7 +742,7 @@
       ],
       "abstained": false,
       "abstain_reason": "ok",
-      "latency_ms": 518.4,
+      "latency_ms": 3836.6,
       "retrieved": [
         {
           "chunk_id": "ebba51014151-0001-002-bf17d133",
@@ -798,7 +805,7 @@
         "maintenance"
       ],
       "difficulty": "easy",
-      "answer": "Oil change (POE ISO 68, 38 L) 4,000 operating hours or 12 months, whichever comes first [1]",
+      "answer": "The compressor oil must be changed every 4,000 operating hours or 12 months, whichever comes first. [1]",
       "contexts": [
         "4. Scheduled Maintenance\n| Task | Interval |\n| --- | --- |\n| Oil change (POE ISO 68, 38 L) | 4,000 operating hours or 12 months, whichever comes first |\n| Oil filter replacement | With every oil change |\n| Bearing inspection | Every 8,000 operating hours |\n| Refrigerant leak check | Every 12 months |\n| Condenser tube cleaning | Annually, or when approach temperature exceeds alarm threshold |\n| Controller firmware review | Every 6 months |",
         "3. Pre-Startup Checklist\n1. Energise the oil heater at least 24 hours before the first start. 2. Confirm compressor oil level is between the sight-glass marks and oil temperature is at least 40 °C. 3. Verify evaporator and condenser water loops are filled, vented and chemically treated. 4. Confirm water quality: pH between 7.5 and 9.0, chloride below 200 ppm, conductivity below\n3,000 µS/cm.\n5. Check that the main disconnect is closed and control voltage is 24 V DC ±10%.\n6. Record baseline vibration and bearing temperatures.\n7. Download and archive the controller configuration before changing any setpoint.",
@@ -818,7 +825,7 @@
       ],
       "abstained": false,
       "abstain_reason": "ok",
-      "latency_ms": 286.0,
+      "latency_ms": 3318.4,
       "retrieved": [
         {
           "chunk_id": "ebba51014151-0001-007-7c5ff54d",
@@ -901,7 +908,7 @@
       ],
       "abstained": false,
       "abstain_reason": "ok",
-      "latency_ms": 431.6,
+      "latency_ms": 3467.6,
       "retrieved": [
         {
           "chunk_id": "ebba51014151-0001-008-cd4acbc6",
@@ -964,7 +971,7 @@
         "alarms"
       ],
       "difficulty": "easy",
-      "answer": "E-41 Condenser water flow loss Check pump status, strainer and differential pressure switch [1]",
+      "answer": "Alarm code E-41 means a condenser water flow loss. To clear the alarm, one needs to check the pump status, strainer, and differential pressure switch. [1]",
       "contexts": [
         "5. Alarms and Troubleshooting\n| E-12 | Low evaporator pressure | Verify evaporator water flow and refrigerant charge |\n| E-27 | High discharge temperature | Inspect condenser water flow and fouling; confirm charge |\n| E-41 | Condenser water flow loss | Check pump status, strainer and differential pressure switch |\n| E-58 | Sensor drift detected | Recalibrate or replace the affected temperature sensor |\nA condenser approach temperature above **4.2 K** triggers a maintenance alarm; it usually indicates\nfouling or non-condensable gas in the circuit. Clear an alarm only after the underlying condition is corrected. Resetting an alarm without diagnosis voids the warranty for the affected component.",
         "ARTICLE I - DEFINITIONS\n\"Consolidated EBITDA\" means, for any period, consolidated net income plus consolidated interest\nexpense, taxes, depreciation and amortization, and non-recurring restructuring charges, determined\nin accordance with GAAP.\n\"Consolidated Net Leverage Ratio\" means, as of any date of determination, the ratio of\n(a) Consolidated Funded Indebtedness minus Unrestricted Cash to (b) Consolidated EBITDA for the\ntrailing four fiscal quarters.",
@@ -984,7 +991,7 @@
       ],
       "abstained": false,
       "abstain_reason": "ok",
-      "latency_ms": 310.0,
+      "latency_ms": 3359.5,
       "retrieved": [
         {
           "chunk_id": "ebba51014151-0001-010-8ee872f7",
@@ -1048,7 +1055,7 @@
         "numeric"
       ],
       "difficulty": "medium",
-      "answer": "A condenser approach temperature above **4.2 K** triggers a maintenance alarm; it usually indicates [1]",
+      "answer": "A maintenance alarm triggers at a condenser approach temperature above 4.2 K. [1]",
       "contexts": [
         "5. Alarms and Troubleshooting\n| E-12 | Low evaporator pressure | Verify evaporator water flow and refrigerant charge |\n| E-27 | High discharge temperature | Inspect condenser water flow and fouling; confirm charge |\n| E-41 | Condenser water flow loss | Check pump status, strainer and differential pressure switch |\n| E-58 | Sensor drift detected | Recalibrate or replace the affected temperature sensor |\nA condenser approach temperature above **4.2 K** triggers a maintenance alarm; it usually indicates\nfouling or non-condensable gas in the circuit. Clear an alarm only after the underlying condition is corrected. Resetting an alarm without diagnosis voids the warranty for the affected component.",
         "4. Scheduled Maintenance\n| Task | Interval |\n| --- | --- |\n| Oil change (POE ISO 68, 38 L) | 4,000 operating hours or 12 months, whichever comes first |\n| Oil filter replacement | With every oil change |\n| Bearing inspection | Every 8,000 operating hours |\n| Refrigerant leak check | Every 12 months |\n| Condenser tube cleaning | Annually, or when approach temperature exceeds alarm threshold |\n| Controller firmware review | Every 6 months |",
@@ -1068,7 +1075,7 @@
       ],
       "abstained": false,
       "abstain_reason": "ok",
-      "latency_ms": 275.1,
+      "latency_ms": 3214.2,
       "retrieved": [
         {
           "chunk_id": "ebba51014151-0001-010-8ee872f7",
@@ -1131,7 +1138,7 @@
         "efficiency"
       ],
       "difficulty": "easy",
-      "answer": "The CX-900 achieves 0.52 kW/ton at full load under AHRI 550/590 conditions. Part-load performance [1]",
+      "answer": "The CX-900 achieves 0.52 kW/ton at full load under AHRI 550/590 conditions. [1]",
       "contexts": [
         "6. Efficiency and Part-Load Operation\nThe CX-900 achieves 0.52 kW/ton at full load under AHRI 550/590 conditions. Part-load performance",
         "1. Specifications\n| Controller protocol | Modbus RTU and BACnet MS/TP |\n| Warranty | 24 months from commissioning or 30 months from shipment, whichever is earlier |\n1. Specifications\nR-513A is a low-pressure refrigerant with zero ozone-depletion potential. The CX-900 uses a single\ncentrifugal compressor per circuit and a falling-film evaporator.",
@@ -1151,7 +1158,7 @@
       ],
       "abstained": false,
       "abstain_reason": "ok",
-      "latency_ms": 375.2,
+      "latency_ms": 3514.4,
       "retrieved": [
         {
           "chunk_id": "ebba51014151-0001-011-4a4a1910",
@@ -1214,7 +1221,7 @@
         "governance"
       ],
       "difficulty": "medium",
-      "answer": "The audit opinion was unqualified: the financial statements present fairly, in all material respects, the financial position of the Company in accordance with accounting principles generally accepted in the United States. [1]",
+      "answer": "The consolidated financial statements for fiscal 2024 were audited by **Harlow & Vance LLP**. The audit opinion issued was unqualified: the financial statements present fairly, in all material respects, the financial position of the Company in accordance with accounting principles generally accepted in the United States. [1]",
       "contexts": [
         "6. Independent Auditor's Report\nThe consolidated financial statements were audited by **Harlow & Vance LLP**. The audit opinion was unqualified: the financial statements present fairly, in all material respects, the financial position of the Company in accordance with accounting principles generally accepted in the United States. The auditor reported no material weaknesses in internal control over financial reporting. Two critical audit matters were communicated: revenue recognition on long-term construction contracts, and the goodwill impairment assessment for the Digital & Services reporting unit.",
         "3. Liquidity and Capital Resources\nCash and cash equivalents were $486 million at December 31, 2024. Total debt was $1,846 million, resulting in net debt of $1,360 million and net leverage of 1.61x adjusted EBITDA. The Company's $1,250 million revolving credit facility matures on June 30, 2031, and its $600 million term loan B matures on March 15, 2029. Inventory was $742 million, days sales outstanding was 63 days and days inventory outstanding was 96 days. Operating lease liabilities were $180 million. Goodwill of $2,140 million is tested annually for impairment; the Digital & Services reporting unit had 22% headroom over its carrying value at the 2024 test date.\nThe Company pays an annual dividend of $0.92 per share, representing a payout ratio of 38%. Fiscal 2024 marked the tenth consecutive annual dividend increase. The share repurchase authorization has $75 million remaining out of $150 million. Management intends to prioritize debt reduction and bolt-on acquisitions over accelerated buybacks in fiscal 2025.",
@@ -1234,7 +1241,7 @@
       ],
       "abstained": false,
       "abstain_reason": "ok",
-      "latency_ms": 428.7,
+      "latency_ms": 3774.8,
       "retrieved": [
         {
           "chunk_id": "65001475fe16-0001-010-f0adf257",
@@ -1297,7 +1304,7 @@
         "financials"
       ],
       "difficulty": "easy",
-      "answer": "For fiscal year 2025, management expects revenue of $5,050 million to $5,200 million, an adjusted EBITDA margin of 17.8% to 18.2%, an effective tax rate of 23.5%, and capital expenditures of approximately 4.5% of revenue. Guidance assumes no material change in tariff policy and a neutral foreign-exchange environment. [1]",
+      "answer": "Management provided revenue guidance of $5,050 million to $5,200 million for fiscal year 2025 [1].",
       "contexts": [
         "4. Guidance\nFor fiscal year 2025, management expects revenue of $5,050 million to $5,200 million, an adjusted EBITDA margin of 17.8% to 18.2%, an effective tax rate of 23.5%, and capital expenditures of approximately 4.5% of revenue. Guidance assumes no material change in tariff policy and a neutral foreign-exchange environment.",
         "1. Financial Highlights\n| Operating cash flow | $612 million | $548 million | +11.7% |\n| Capital expenditures | $296 million | $268 million | +10.4% |\n| Free cash flow | $316 million | $280 million | +12.9% |\n| Research and development | $214 million | $191 million | +12.0% |\nConsolidated revenue for fiscal year 2024 was $4,812 million, an increase of 7.4% from $4,480 million in fiscal year 2023. Adjusted EBITDA was $842 million, equal to 17.5% of revenue. Net income was $388 million and diluted earnings per share were $2.41. Gross margin expanded 150 basis points to 34.6%, driven by price realization and a richer mix in Digital & Services. Research and development expense was $214 million, or 4.4% of revenue. Capital expenditures were $296 million and free cash flow was $316 million. The effective tax rate for fiscal year 2024 was 21.8%.",
@@ -1317,7 +1324,7 @@
       ],
       "abstained": false,
       "abstain_reason": "ok",
-      "latency_ms": 376.1,
+      "latency_ms": 3488.1,
       "retrieved": [
         {
           "chunk_id": "65001475fe16-0001-007-7dbf900c",
@@ -1381,7 +1388,7 @@
         "temporal"
       ],
       "difficulty": "easy",
-      "answer": "For fiscal year 2025, management expects revenue of $5,050 million to $5,200 million, an adjusted EBITDA margin of 17.8% to 18.2%, an effective tax rate of 23.5%, and capital expenditures of approximately 4.5% of revenue. Guidance assumes no material change in tariff policy and a neutral foreign-exchange environment. [3]",
+      "answer": "I don't know. The provided documents do not contain enough information to answer this question.",
       "contexts": [
         "5. Risk Factors\n**Cybersecurity.** Northwind maintains a security program aligned to the NIST Cybersecurity Framework. The Company experienced no material cybersecurity incidents in fiscal 2024. A security incident affecting operational technology at a manufacturing site remains a principal risk.\n**Climate and energy transition.** Scope 1 and Scope 2 greenhouse gas emissions declined 12% year over year. Future carbon pricing could increase electricity costs at foundry operations.\n**Customer concentration.** The largest customer represented 6% of consolidated revenue in fiscal 2024.",
         "Annual Report — Fiscal Year 2024 (Form 10-K excerpt)\nNorthwind Industrial Group, Inc. (\"Northwind\", \"the Company\", NYSE: **NWIG**) designs and manufactures flow control equipment, thermal management systems and industrial digital services for process, power and semiconductor customers. The Company was founded in 1974, is headquartered in Columbus, Ohio, completed its initial public offering in 1998, and employed **12,480** people at December 31, 2024 (11,910 at December 31, 2023).",
@@ -1389,19 +1396,10 @@
         "1. Financial Highlights\n| Operating cash flow | $612 million | $548 million | +11.7% |\n| Capital expenditures | $296 million | $268 million | +10.4% |\n| Free cash flow | $316 million | $280 million | +12.9% |\n| Research and development | $214 million | $191 million | +12.0% |\nConsolidated revenue for fiscal year 2024 was $4,812 million, an increase of 7.4% from $4,480 million in fiscal year 2023. Adjusted EBITDA was $842 million, equal to 17.5% of revenue. Net income was $388 million and diluted earnings per share were $2.41. Gross margin expanded 150 basis points to 34.6%, driven by price realization and a richer mix in Digital & Services. Research and development expense was $214 million, or 4.4% of revenue. Capital expenditures were $296 million and free cash flow was $316 million. The effective tax rate for fiscal year 2024 was 21.8%.",
         "2. Segment Performance\nNorthwind reports three operating segments: Flow Control, Thermal Systems, and Digital & Services.\n| Segment | FY2024 revenue | Adjusted EBITDA margin |\n| --- | --- | --- |"
       ],
-      "citations": [
-        {
-          "index": 3,
-          "chunk_id": "65001475fe16-0001-007-7dbf900c",
-          "source": "northwind_annual_report_fy2024.md",
-          "page": 1,
-          "snippet": "4. Guidance For fiscal year 2025, management expects revenue of $5,050 million to $5,200 million, an adjusted EBITDA margin of 17.8% to 18.2%, an effective tax rate of 23.5%, and capital expenditures of approximately 4.5% of revenue. Guidance assumes no material change in tariff…",
-          "score": 0.7146
-        }
-      ],
-      "abstained": false,
-      "abstain_reason": "ok",
-      "latency_ms": 455.2,
+      "citations": [],
+      "abstained": true,
+      "abstain_reason": "model_abstained",
+      "latency_ms": 3559.8,
       "retrieved": [
         {
           "chunk_id": "65001475fe16-0001-009-9ebcef24",
@@ -1464,7 +1462,7 @@
         "unanswerable"
       ],
       "difficulty": "easy",
-      "answer": "4. Restricted Payments made in fiscal 2024: $184,000,000 (basket $250,000,000) - COMPLIANT. [1]",
+      "answer": "I don't know. The provided documents do not contain enough information to answer this question.",
       "contexts": [
         "COMPLIANCE CERTIFICATE - FISCAL YEAR ENDED DECEMBER 31, 2024\n1. Consolidated Net Leverage Ratio: 1.61 to 1.00 (covenant maximum 3.50 to 1.00) - COMPLIANT. 2. Consolidated Interest Coverage Ratio: 6.8 to 1.00 (covenant minimum 2.75 to 1.00) - COMPLIANT. 3. Minimum Liquidity: $612,000,000 of unrestricted cash and availability (minimum $150,000,000) -\nCOMPLIANT.\n4. Restricted Payments made in fiscal 2024: $184,000,000 (basket $250,000,000) - COMPLIANT.\nCertified by Marcus Ohara, Executive Vice President and Chief Financial Officer.",
         "3. Liquidity and Capital Resources\nCash and cash equivalents were $486 million at December 31, 2024. Total debt was $1,846 million, resulting in net debt of $1,360 million and net leverage of 1.61x adjusted EBITDA. The Company's $1,250 million revolving credit facility matures on June 30, 2031, and its $600 million term loan B matures on March 15, 2029. Inventory was $742 million, days sales outstanding was 63 days and days inventory outstanding was 96 days. Operating lease liabilities were $180 million. Goodwill of $2,140 million is tested annually for impairment; the Digital & Services reporting unit had 22% headroom over its carrying value at the 2024 test date.\nThe Company pays an annual dividend of $0.92 per share, representing a payout ratio of 38%. Fiscal 2024 marked the tenth consecutive annual dividend increase. The share repurchase authorization has $75 million remaining out of $150 million. Management intends to prioritize debt reduction and bolt-on acquisitions over accelerated buybacks in fiscal 2025.",
@@ -1472,19 +1470,10 @@
         "4. Guidance\nFor fiscal year 2025, management expects revenue of $5,050 million to $5,200 million, an adjusted EBITDA margin of 17.8% to 18.2%, an effective tax rate of 23.5%, and capital expenditures of approximately 4.5% of revenue. Guidance assumes no material change in tariff policy and a neutral foreign-exchange environment.",
         "7. Governance\nDana Whitfield serves as President and Chief Executive Officer. Marcus Ohara serves as Executive Vice President and Chief Financial Officer. The board consists of nine directors, seven of whom are independent; Priya Raman serves as independent Chair. Executive compensation is disclosed in the proxy statement and is not part of this excerpt."
       ],
-      "citations": [
-        {
-          "index": 1,
-          "chunk_id": "57ee687c1e2e-0001-024-824cadbf",
-          "source": "northwind_credit_agreement_excerpt.txt",
-          "page": 1,
-          "snippet": "COMPLIANCE CERTIFICATE - FISCAL YEAR ENDED DECEMBER 31, 2024 1. Consolidated Net Leverage Ratio: 1.61 to 1.00 (covenant maximum 3.50 to 1.00) - COMPLIANT. 2. Consolidated Interest Coverage Ratio: 6.8 to 1.00 (covenant minimum 2.75 to 1.00) - COMPLIANT. 3. Minimum Liquidity: $612…",
-          "score": 0.5715
-        }
-      ],
-      "abstained": false,
-      "abstain_reason": "ok",
-      "latency_ms": 489.7,
+      "citations": [],
+      "abstained": true,
+      "abstain_reason": "model_abstained",
+      "latency_ms": 3530.2,
       "retrieved": [
         {
           "chunk_id": "57ee687c1e2e-0001-024-824cadbf",
@@ -1549,12 +1538,67 @@
       ],
       "difficulty": "medium",
       "answer": "I don't know. The provided documents do not contain enough information to answer this question.",
-      "contexts": [],
+      "contexts": [
+        "CX-900 Centrifugal Chiller — Installation, Operation and Maintenance Manual\nDocument 47-1190, revision F. Applies to CX-900 units with controller firmware **3.8.2** or later.",
+        "1. Specifications\n| Controller protocol | Modbus RTU and BACnet MS/TP |\n| Warranty | 24 months from commissioning or 30 months from shipment, whichever is earlier |\n1. Specifications\nR-513A is a low-pressure refrigerant with zero ozone-depletion potential. The CX-900 uses a single\ncentrifugal compressor per circuit and a falling-film evaporator.",
+        "2. Safety\nInstallation and service must follow OSHA 29 CFR 1910.147 for lockout/tagout. Isolate and lock the main disconnect before opening any electrical panel. Refrigerant handling requires EPA Section 608 certification. Wear safety glasses and cryogenic gloves when working on refrigerant circuits. Never weld or braze on a circuit that has not been evacuated to 500 microns. The purge unit must\nremain energised whenever the chiller contains refrigerant.",
+        "5. Risk Factors\n**Supplier concentration.** Two suppliers of precision castings accounted for 31% of direct material spend in fiscal 2024, and the impeller used in the CX-900 chiller is single-sourced. A sustained interruption at either supplier could delay shipments.\n**Tariffs and trade policy.** Section 301 tariffs on imported motors increased cost of goods sold by $18 million in fiscal 2024. The Company is qualifying alternative motor suppliers in Vietnam and expects to recover approximately half of that cost through pricing in fiscal 2025.",
+        "6. Efficiency and Part-Load Operation\nThe CX-900 achieves 0.52 kW/ton at full load under AHRI 550/590 conditions. Part-load performance"
+      ],
       "citations": [],
       "abstained": true,
       "abstain_reason": "unmatched_identifier:cx-1200",
-      "latency_ms": 307.6,
-      "retrieved": [],
+      "latency_ms": 609.9,
+      "retrieved": [
+        {
+          "chunk_id": "ebba51014151-0001-000-34d645d5",
+          "source": "cx900_chiller_service_manual.md",
+          "score": 0.7049,
+          "snippet": "CX-900 Centrifugal Chiller — Installation, Operation and Maintenance Manual Document 47-1190, revision F. Applies to CX-900 units with controller firmware **3.8.2** or later."
+        },
+        {
+          "chunk_id": "ebba51014151-0001-002-bf17d133",
+          "source": "cx900_chiller_service_manual.md",
+          "score": 0.3787,
+          "snippet": "1. Specifications | Controller protocol | Modbus RTU and BACnet MS/TP | | Warranty | 24 months from commissioning or 30 months from shipment, whichever is earlier | 1. Specifications R-513A is a low-pressure refrigerant with zero ozone-depl"
+        },
+        {
+          "chunk_id": "ebba51014151-0001-004-322c1dbb",
+          "source": "cx900_chiller_service_manual.md",
+          "score": 0.2919,
+          "snippet": "2. Safety Installation and service must follow OSHA 29 CFR 1910.147 for lockout/tagout. Isolate and lock the main disconnect before opening any electrical panel. Refrigerant handling requires EPA Section 608 certification. Wear safety glass"
+        },
+        {
+          "chunk_id": "65001475fe16-0001-008-494a037b",
+          "source": "northwind_annual_report_fy2024.md",
+          "score": 0.1659,
+          "snippet": "5. Risk Factors **Supplier concentration.** Two suppliers of precision castings accounted for 31% of direct material spend in fiscal 2024, and the impeller used in the CX-900 chiller is single-sourced. A sustained interruption at either sup"
+        },
+        {
+          "chunk_id": "ebba51014151-0001-011-4a4a1910",
+          "source": "cx900_chiller_service_manual.md",
+          "score": 0.0268,
+          "snippet": "6. Efficiency and Part-Load Operation The CX-900 achieves 0.52 kW/ton at full load under AHRI 550/590 conditions. Part-load performance"
+        },
+        {
+          "chunk_id": "ebba51014151-0001-001-a0394ee5",
+          "source": "cx900_chiller_service_manual.md",
+          "score": 0.0148,
+          "snippet": "1. Specifications | Parameter | Value | | --- | --- | | Nominal cooling capacity | 900 tons (3,165 kW) | | Refrigerant | R-513A | | Refrigerant charge | 480 kg per circuit | | Oil type | Polyolester (POE), ISO 68 viscosity grade | | Oil cha"
+        },
+        {
+          "chunk_id": "ebba51014151-0001-010-8ee872f7",
+          "source": "cx900_chiller_service_manual.md",
+          "score": 0.0006,
+          "snippet": "5. Alarms and Troubleshooting | E-12 | Low evaporator pressure | Verify evaporator water flow and refrigerant charge | | E-27 | High discharge temperature | Inspect condenser water flow and fouling; confirm charge | | E-41 | Condenser water"
+        },
+        {
+          "chunk_id": "ebba51014151-0001-014-111b0dc2",
+          "source": "cx900_chiller_service_manual.md",
+          "score": 0.0002,
+          "snippet": "7. Warranty and Service earlier. Warranty coverage requires documented maintenance at the intervals in Section 4, use of genuine Northwind filters, and refrigerant records that satisfy EPA reporting requirements. Extended warranty of 60 mon"
+        }
+      ],
       "error": ""
     },
     {
@@ -1569,12 +1613,67 @@
       ],
       "difficulty": "easy",
       "answer": "I don't know. The provided documents do not contain enough information to answer this question.",
-      "contexts": [],
+      "contexts": [
+        "6. Independent Auditor's Report\nThe consolidated financial statements were audited by **Harlow & Vance LLP**. The audit opinion was unqualified: the financial statements present fairly, in all material respects, the financial position of the Company in accordance with accounting principles generally accepted in the United States. The auditor reported no material weaknesses in internal control over financial reporting. Two critical audit matters were communicated: revenue recognition on long-term construction contracts, and the goodwill impairment assessment for the Digital & Services reporting unit.",
+        "Section 2.7 Applicable Margin and Fees\nLoans bear interest at Adjusted Term SOFR plus 1.25% per\nannum at the Company's current pricing level. The applicable margin grid ranges from 1.00% to 1.75% per annum and is determined quarterly from the Consolidated Net Leverage Ratio. A commitment fee of\n0.20% per annum accrues on the average daily undrawn portion of the Revolving Credit Facility.",
+        "7. Governance\nDana Whitfield serves as President and Chief Executive Officer. Marcus Ohara serves as Executive Vice President and Chief Financial Officer. The board consists of nine directors, seven of whom are independent; Priya Raman serves as independent Chair. Executive compensation is disclosed in the proxy statement and is not part of this excerpt.",
+        "1. Financial Highlights\n| Metric | FY2024 | FY2023 | Change |\n| --- | --- | --- | --- |",
+        "4. Guidance\nFor fiscal year 2025, management expects revenue of $5,050 million to $5,200 million, an adjusted EBITDA margin of 17.8% to 18.2%, an effective tax rate of 23.5%, and capital expenditures of approximately 4.5% of revenue. Guidance assumes no material change in tariff policy and a neutral foreign-exchange environment."
+      ],
       "citations": [],
       "abstained": true,
       "abstain_reason": "no_relevant_context",
-      "latency_ms": 365.8,
-      "retrieved": [],
+      "latency_ms": 727.0,
+      "retrieved": [
+        {
+          "chunk_id": "65001475fe16-0001-010-f0adf257",
+          "source": "northwind_annual_report_fy2024.md",
+          "score": 0.0,
+          "snippet": "6. Independent Auditor's Report The consolidated financial statements were audited by **Harlow & Vance LLP**. The audit opinion was unqualified: the financial statements present fairly, in all material respects, the financial position of th"
+        },
+        {
+          "chunk_id": "57ee687c1e2e-0001-006-997f5d0d",
+          "source": "northwind_credit_agreement_excerpt.txt",
+          "score": 0.0,
+          "snippet": "Section 2.7 Applicable Margin and Fees Loans bear interest at Adjusted Term SOFR plus 1.25% per annum at the Company's current pricing level. The applicable margin grid ranges from 1.00% to 1.75% per annum and is determined quarterly from t"
+        },
+        {
+          "chunk_id": "65001475fe16-0001-011-25cf8e0c",
+          "source": "northwind_annual_report_fy2024.md",
+          "score": 0.0,
+          "snippet": "7. Governance Dana Whitfield serves as President and Chief Executive Officer. Marcus Ohara serves as Executive Vice President and Chief Financial Officer. The board consists of nine directors, seven of whom are independent; Priya Raman serv"
+        },
+        {
+          "chunk_id": "65001475fe16-0001-001-861cd745",
+          "source": "northwind_annual_report_fy2024.md",
+          "score": 0.0,
+          "snippet": "1. Financial Highlights | Metric | FY2024 | FY2023 | Change | | --- | --- | --- | --- |"
+        },
+        {
+          "chunk_id": "65001475fe16-0001-007-7dbf900c",
+          "source": "northwind_annual_report_fy2024.md",
+          "score": 0.0,
+          "snippet": "4. Guidance For fiscal year 2025, management expects revenue of $5,050 million to $5,200 million, an adjusted EBITDA margin of 17.8% to 18.2%, an effective tax rate of 23.5%, and capital expenditures of approximately 4.5% of revenue. Guidan"
+        },
+        {
+          "chunk_id": "65001475fe16-0001-003-54be0e90",
+          "source": "northwind_annual_report_fy2024.md",
+          "score": 0.0,
+          "snippet": "1. Financial Highlights | Operating cash flow | $612 million | $548 million | +11.7% | | Capital expenditures | $296 million | $268 million | +10.4% | | Free cash flow | $316 million | $280 million | +12.9% | | Research and development | $2"
+        },
+        {
+          "chunk_id": "65001475fe16-0001-002-132e7b1b",
+          "source": "northwind_annual_report_fy2024.md",
+          "score": 0.0,
+          "snippet": "1. Financial Highlights | Revenue | $4,812 million | $4,480 million | +7.4% | | Gross margin | 34.6% | 33.1% | +150 bps | | Adjusted EBITDA | $842 million | $772 million | +9.1% | | Adjusted EBITDA margin | 17.5% | 17.2% | +30 bps | | Net i"
+        },
+        {
+          "chunk_id": "65001475fe16-0001-006-c45a3c39",
+          "source": "northwind_annual_report_fy2024.md",
+          "score": 0.0,
+          "snippet": "3. Liquidity and Capital Resources Cash and cash equivalents were $486 million at December 31, 2024. Total debt was $1,846 million, resulting in net debt of $1,360 million and net leverage of 1.61x adjusted EBITDA. The Company's $1,250 mill"
+        }
+      ],
       "error": ""
     }
   ]
