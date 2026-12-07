@@ -449,8 +449,3 @@ Full threat model: [`docs/SECURITY.md`](docs/SECURITY.md).
   email on the free tier. `docs/ARCHITECTURE.md` §6 shows where per-user filtering would go.
 
 ---
-
-## 13. Licence / attribution
-
-MIT for this code. Models keep their own licences: BGE (MIT), ms-marco MiniLM (Apache-2.0),
-Qwen2.5 (Apache-2.0), Ragas (Apache-2.0).
