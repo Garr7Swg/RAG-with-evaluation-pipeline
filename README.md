@@ -449,3 +449,12 @@ Full threat model: [`docs/SECURITY.md`](docs/SECURITY.md).
   email on the free tier. `docs/ARCHITECTURE.md` §6 shows where per-user filtering would go.
 
 ---
+
+## 13. Images
+
+   <img width="1600" height="1000" alt="ui-wide" src="https://github.com/user-attachments/assets/ca033021-11de-4fa3-8f2c-6e16b09ade10" />
+   <img width="431" height="800" alt="ui-preview" src="https://github.com/user-attachments/assets/874f263c-4459-4dac-95ff-79263ea20644" />
+   <img width="1600" height="1000" alt="ui-pinned" src="https://github.com/user-attachments/assets/5eee04aa-2b17-4df9-89eb-d5e471eeeda2" />
+   <img width="1600" height="1000" alt="ui-final" src="https://github.com/user-attachments/assets/f55371e3-acb2-4449-a4ff-08dd64112b48" />
+   <img width="1600" height="1000" alt="ui-answer-final" src="https://github.com/user-attachments/assets/0fa2daff-efe2-44ef-ab63-22d000b48a4c" />
+   <img width="1600" height="1000" alt="ui-answer" src="https://github.com/user-attachments/assets/a3608e60-ddfc-4e59-9284-88cdb10cf607" />
